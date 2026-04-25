@@ -1,0 +1,61 @@
+.red-flag-alert {
+  background: #fef2f2;
+  border: 2px solid #dc2626;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .red-flag-alert {
+    background: rgba(220, 38, 38, 0.1);
+    border-color: #dc2626;
+  }
+}
+
+.red-flag-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.red-flag-icon {
+  font-size: 24px;
+}
+
+.red-flag-header h3 {
+  margin: 0;
+  color: #dc2626;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.red-flag-list {
+  margin: 0 0 16px 0;
+  padding-left: 24px;
+  color: var(--text-h);
+}
+
+.red-flag-list li {
+  margin: 8px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.red-flag-action {
+  margin: 0;
+  padding: 12px;
+  background: rgba(220, 38, 38, 0.1);
+  border-radius: 4px;
+  color: #dc2626;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .red-flag-action {
+    background: rgba(220, 38, 38, 0.2);
+  }
+}

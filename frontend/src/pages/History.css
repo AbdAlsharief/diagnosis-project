@@ -1,0 +1,111 @@
+.history-container {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.history-header {
+  margin-bottom: 40px;
+}
+
+.history-header h1 {
+  margin-bottom: 8px;
+}
+
+.history-header p {
+  color: var(--text);
+  font-size: 18px;
+}
+
+.loading-state,
+.error-state,
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-state p {
+  color: var(--text);
+  font-size: 18px;
+}
+
+.error-state h2 {
+  color: var(--text-h);
+  margin-bottom: 16px;
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.retry-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.retry-button:hover {
+  opacity: 0.9;
+}
+
+.empty-state p {
+  color: var(--text);
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.visits-list {
+  margin-bottom: 30px;
+}
+
+.history-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.action-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.action-button:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .history-container {
+    padding: 20px 16px;
+  }
+}
