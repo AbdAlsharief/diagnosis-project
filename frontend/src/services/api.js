@@ -68,11 +68,20 @@ apiClient.interceptors.response.use(
 
 /**
  * Create a new patient
- * @param {Object} data - Patient data (name, age, gender, blood_type, allergies, chronic_conditions)
+ * @param {Object} data - Patient data (name, email, password, age, gender, blood_type, allergies, chronic_conditions)
  * @returns {Promise} Response with created patient data
  */
 export const createPatient = (data) => {
   return apiClient.post('/patients', data);
+};
+
+/**
+ * Login a patient
+ * @param {Object} data - Login data (email, password)
+ * @returns {Promise} Response with patient data
+ */
+export const login = (data) => {
+  return apiClient.post('/patients/login', data);
 };
 
 /**
@@ -121,6 +130,7 @@ export const getVisit = (id) => {
 
 export default {
   createPatient,
+  login,
   getPatients,
   getPatient,
   getHistory,

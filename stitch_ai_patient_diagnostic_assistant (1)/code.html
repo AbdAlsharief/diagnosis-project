@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Profile - MedAlign AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#d6e5ef",
+                        "on-background": "#071e27",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#1e333c",
+                        "on-secondary-fixed": "#000767",
+                        "inverse-primary": "#bac9d3",
+                        "primary-container": "#e3f2fd",
+                        "tertiary-fixed-dim": "#88d982",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "background": "#f3faff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e0e0ff",
+                        "surface-container-high": "#d5ecf8",
+                        "surface": "#f3faff",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#e6f6ff",
+                        "surface-dim": "#c7dde9",
+                        "surface-bright": "#f3faff",
+                        "on-secondary-container": "#27308a",
+                        "on-error": "#ffffff",
+                        "tertiary": "#1b6d24",
+                        "primary-fixed-dim": "#bac9d3",
+                        "on-primary-container": "#606f78",
+                        "tertiary-fixed": "#a3f69c",
+                        "on-primary-fixed-variant": "#3b4951",
+                        "on-primary-fixed": "#0f1d25",
+                        "outline": "#73787b",
+                        "on-tertiary-fixed": "#002204",
+                        "on-surface": "#071e27",
+                        "surface-container": "#dbf1fe",
+                        "on-surface-variant": "#43474a",
+                        "tertiary-container": "#c4ffbb",
+                        "surface-tint": "#526069",
+                        "outline-variant": "#c3c7cb",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "secondary-container": "#959efd",
+                        "inverse-on-surface": "#dff4ff",
+                        "surface-container-highest": "#cfe6f2",
+                        "surface-variant": "#cfe6f2",
+                        "on-tertiary-container": "#2d7c31",
+                        "on-tertiary-fixed-variant": "#005312",
+                        "secondary": "#4c56af",
+                        "on-secondary": "#ffffff",
+                        "primary": "#526069"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "48px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-sm": ["13px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md text-body-md antialiased">
+<!-- TopNavBar Shared Component -->
+<header class="bg-white dark:bg-slate-950 font-manrope tracking-tight sticky full-width top-0 border-b border-blue-100 dark:border-slate-800 shadow-sm dark:shadow-none z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-extrabold text-blue-900 dark:text-blue-300 tracking-tighter">MedAI Pulse</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-900 dark:hover:text-blue-200 hover:bg-blue-50/50 dark:hover:bg-slate-900 transition-all duration-200 px-3 py-2 rounded-lg" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-900 dark:hover:text-blue-200 hover:bg-blue-50/50 dark:hover:bg-slate-900 transition-all duration-200 px-3 py-2 rounded-lg" href="#">Consultations</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-900 dark:hover:text-blue-200 hover:bg-blue-50/50 dark:hover:bg-slate-900 transition-all duration-200 px-3 py-2 rounded-lg" href="#">Health Records</a>
+<a aria-current="page" class="text-blue-700 dark:text-blue-400 font-bold border-b-2 border-blue-700 dark:border-blue-400 pb-1 hover:bg-blue-50/50 dark:hover:bg-slate-900 transition-all duration-200 px-3 opacity-80 scale-[0.99]" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 text-blue-900 dark:text-blue-100 hover:bg-blue-50/50 dark:hover:bg-slate-900 transition-all duration-200 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="p-2 text-blue-900 dark:text-blue-100 hover:bg-blue-50/50 dark:hover:bg-slate-900 transition-all duration-200 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-container shrink-0">
+<img alt="Patient profile avatar" class="w-full h-full object-cover" data-alt="professional headshot of a middle-aged woman with warm smile against a neutral light background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmPFduH89dYe4Q726nh8lsRt0kjxbMru7sH2XRiEyRK0iOVFDsfdCUIHc1FOHsHhutEDnJYEWaCgyw0JfVT3miAM3ep8oD0SuSCV-4H0wBH3ELhlrT5UeLJhj5CWnTeYHmvsweFG7c1eUBiap-41oZipyExy_FUey_2Q6QgvczVESOSeModjB0shMsoKkolkFZMZ-0Om8C8zF9BwfGb1cjAiB9i-AmG-NqobSRAlMSLZ8aDxqoWujymAyTp3QDOkA94pYZRwliAgg"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full max-w-container-max mx-auto px-gutter py-xl">
+<!-- Profile Header Area -->
+<section class="mb-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-background mb-lg">User Profile</h1>
+<div class="bg-surface-container-lowest rounded-xl p-lg shadow-[0px_4px_20px_rgba(26,35,126,0.05)] border border-outline-variant/30 flex flex-col md:flex-row items-center gap-lg">
+<div class="relative">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface">
+<img alt="Sarah Jenkins Avatar" class="w-full h-full object-cover" data-alt="professional headshot of a middle-aged woman with warm smile against a neutral light background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwSVoH7cxVY1xD4mEPsABtDuHxmWAgkG0SmBD29e4K67mKlzf6tT6FSj2c9i-lJW2yU6tkJNve-uwtSkoi74-tM7LHmgVvNFE_2C5kmpGncJyParWbTQiapx8j5NY7qStezlBwzdF3Q3k2a7obwwizF_mtlYFOHgPSEdgKLTsvp4H7mvAyXLEYauOdwIBucAk1D8oGq9vNjGJlGfKb2-NTWt3xfG-4vi1k2s_KhxxZ_EWGdMNX6ItMFx8G4iF42Zgy1Krn8JTkLk8"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary rounded-full p-2 hover:bg-on-primary-fixed transition-colors shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">edit</span>
+</button>
+</div>
+<div class="text-center md:text-left flex-grow">
+<h2 class="font-headline-md text-headline-md text-on-background">Sarah Jenkins</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 flex items-center justify-center md:justify-start gap-2">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                        Verified Patient
+                    </p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-2 bg-surface-container-high inline-block px-3 py-1 rounded-full">Member since October 2021</p>
+</div>
+<div class="w-full md:w-auto flex flex-col gap-3">
+<button class="bg-primary text-on-primary font-label-sm text-label-sm py-2 px-6 rounded-lg hover:bg-on-primary-fixed transition-colors w-full md:w-auto">
+                        Edit Profile
+                    </button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Layout for Profile Sections -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Left Column: Personal & Emergency -->
+<div class="md:col-span-7 flex flex-col gap-gutter">
+<!-- Personal Information -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-[0px_4px_20px_rgba(26,35,126,0.05)] border border-outline-variant/30 h-full">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-surface-variant">
+<div class="bg-primary-container text-on-secondary-container p-2 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<h3 class="font-headline-md text-body-lg text-on-background">Personal Information</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Full Name</label>
+<p class="font-body-md text-body-md text-on-background py-2 px-3 bg-surface-container/50 rounded-lg border border-transparent">Sarah Elizabeth Jenkins</p>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Date of Birth</label>
+<p class="font-body-md text-body-md text-on-background py-2 px-3 bg-surface-container/50 rounded-lg border border-transparent">March 14, 1978</p>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Email Address</label>
+<p class="font-body-md text-body-md text-on-background py-2 px-3 bg-surface-container/50 rounded-lg border border-transparent">sarah.j.78@example.com</p>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Phone Number</label>
+<p class="font-body-md text-body-md text-on-background py-2 px-3 bg-surface-container/50 rounded-lg border border-transparent">+1 (555) 234-5678</p>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Residential Address</label>
+<p class="font-body-md text-body-md text-on-background py-2 px-3 bg-surface-container/50 rounded-lg border border-transparent">1248 Oakwood Drive, Apt 4B, Seattle, WA 98101</p>
+</div>
+</div>
+</section>
+<!-- Emergency Contact -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-[0px_4px_20px_rgba(26,35,126,0.05)] border border-outline-variant/30 border-l-4 border-l-error">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-surface-variant">
+<div class="bg-error-container text-on-error-container p-2 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</div>
+<h3 class="font-headline-md text-body-lg text-on-background">Emergency Contact</h3>
+</div>
+<div class="flex flex-col sm:flex-row gap-6 justify-between items-start sm:items-center bg-surface-container-low p-4 rounded-lg">
+<div>
+<p class="font-headline-md text-body-lg text-on-background mb-1">Robert Jenkins</p>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="font-label-sm text-label-sm bg-surface-variant px-2 py-0.5 rounded">Spouse</span>
+                                +1 (555) 987-6543
+                            </p>
+</div>
+<button class="bg-transparent border-2 border-outline font-label-sm text-label-sm py-2 px-4 rounded-lg text-on-background hover:bg-surface-variant transition-colors shrink-0">
+                            Update Contact
+                        </button>
+</div>
+</section>
+</div>
+<!-- Right Column: Security & Preferences -->
+<div class="md:col-span-5 flex flex-col gap-gutter">
+<!-- Account Security -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-[0px_4px_20px_rgba(26,35,126,0.05)] border border-outline-variant/30">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-surface-variant">
+<div class="bg-primary-container text-on-secondary-container p-2 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+</div>
+<h3 class="font-headline-md text-body-lg text-on-background">Account Security</h3>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center py-2">
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-background">Password</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Last changed 3 months ago</p>
+</div>
+<button class="bg-transparent border-2 border-primary font-label-sm text-label-sm py-1.5 px-4 rounded-lg text-primary hover:bg-primary-container transition-colors">
+                                Change
+                            </button>
+</div>
+<div class="h-px bg-surface-variant w-full"></div>
+<div class="flex justify-between items-center py-2">
+<div class="pr-4">
+<p class="font-body-md text-body-md font-semibold text-on-background flex items-center gap-2">
+                                    Two-Factor Authentication
+                                    <span class="inline-block w-2 h-2 rounded-full bg-tertiary"></span>
+</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Currently receiving codes via SMS</p>
+</div>
+<button class="bg-transparent border-2 border-primary font-label-sm text-label-sm py-1.5 px-4 rounded-lg text-primary hover:bg-primary-container transition-colors shrink-0">
+                                Manage
+                            </button>
+</div>
+<div class="h-px bg-surface-variant w-full"></div>
+<div class="flex justify-between items-center py-2">
+<div>
+<p class="font-body-md text-body-md font-semibold text-on-background">Active Sessions</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">2 devices currently logged in</p>
+</div>
+<a class="text-secondary font-label-sm text-label-sm hover:underline" href="#">Review</a>
+</div>
+</div>
+</section>
+<!-- Health Preferences -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-[0px_4px_20px_rgba(26,35,126,0.05)] border border-outline-variant/30 flex-grow">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-surface-variant">
+<div class="bg-primary-container text-on-secondary-container p-2 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">tune</span>
+</div>
+<h3 class="font-headline-md text-body-lg text-on-background">Health Preferences</h3>
+</div>
+<div class="flex flex-col gap-6">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2">Preferred Communication Language</label>
+<select class="w-full bg-surface-container-low border border-outline-variant text-on-background font-body-md text-body-md rounded-lg p-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+<option value="en">English (US)</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+</select>
+</div>
+<div>
+<p class="block font-label-sm text-label-sm text-on-surface-variant mb-3">AI Diagnostic Alerts</p>
+<div class="flex flex-col gap-3">
+<label class="flex items-center gap-3 cursor-pointer">
+<div class="relative flex items-center">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="w-5 h-5 rounded-sm border-2 border-outline peer-checked:bg-primary peer-checked:border-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white text-[16px] opacity-0 peer-checked:opacity-100 font-bold" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<span class="font-body-md text-body-md text-on-background">Urgent finding notifications via SMS</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<div class="relative flex items-center">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="w-5 h-5 rounded-sm border-2 border-outline peer-checked:bg-primary peer-checked:border-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white text-[16px] opacity-0 peer-checked:opacity-100 font-bold" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<span class="font-body-md text-body-md text-on-background">Weekly health summary emails</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<div class="relative flex items-center">
+<input class="peer sr-only" type="checkbox"/>
+<div class="w-5 h-5 rounded-sm border-2 border-outline peer-checked:bg-primary peer-checked:border-primary flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white text-[16px] opacity-0 peer-checked:opacity-100 font-bold" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<span class="font-body-md text-body-md text-on-background">Push notifications for new lab results</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer Shared Component -->
+<footer class="bg-slate-50 dark:bg-slate-900 font-manrope text-sm w-full py-8 mt-auto border-t border-slate-200 dark:border-slate-800">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 max-w-7xl mx-auto">
+<span class="font-bold text-slate-900 dark:text-white mb-4 md:mb-0">© 2024 MedAI Clinical Intelligence. HIPAA Compliant.</span>
+<nav class="flex flex-wrap justify-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Security</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors" href="#">Help Center</a>
+</nav>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,36 @@
+Starting Medical Diagnosis Backend...
+INFO:     Will watch for changes in these directories: ['/home/abdelrahman/diagnosis-project']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [85127] using WatchFiles
+INFO:     Started server process [85129]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:54384 - "POST /patients/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50942 - "OPTIONS /patients/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50944 - "POST /patients/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50942 - "GET /patients/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50942 - "GET /patients/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50944 - "GET /patients/3/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50944 - "GET /patients/3/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "POST /patients/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55910 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55910 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "POST /patients/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:55898 - "POST /patients/login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:55898 - "POST /patients/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37888 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37888 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55898 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37910 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37910 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37910 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37910 - "GET /patients/5 HTTP/1.1" 200 OK

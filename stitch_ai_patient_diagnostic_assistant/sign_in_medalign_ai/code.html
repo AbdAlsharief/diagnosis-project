@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedAlign AI - Patient Sign In</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#005312",
+                      "inverse-primary": "#bac9d3",
+                      "outline": "#73787b",
+                      "background": "#f3faff",
+                      "on-surface-variant": "#43474a",
+                      "surface-container-highest": "#cfe6f2",
+                      "secondary-fixed": "#e0e0ff",
+                      "surface-bright": "#f3faff",
+                      "on-primary-fixed": "#0f1d25",
+                      "secondary": "#4c56af",
+                      "on-secondary-fixed": "#000767",
+                      "secondary-fixed-dim": "#bdc2ff",
+                      "on-surface": "#071e27",
+                      "surface-container-high": "#d5ecf8",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#526069",
+                      "primary": "#526069",
+                      "primary-fixed": "#d6e5ef",
+                      "tertiary-container": "#c4ffbb",
+                      "inverse-on-surface": "#dff4ff",
+                      "on-tertiary-container": "#2d7c31",
+                      "primary-fixed-dim": "#bac9d3",
+                      "tertiary-fixed": "#a3f69c",
+                      "on-error": "#ffffff",
+                      "on-primary-container": "#606f78",
+                      "on-secondary-container": "#27308a",
+                      "inverse-surface": "#1e333c",
+                      "on-tertiary-fixed": "#002204",
+                      "surface-container-low": "#e6f6ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "primary-container": "#e3f2fd",
+                      "surface": "#f3faff",
+                      "on-primary-fixed-variant": "#3b4951",
+                      "surface-dim": "#c7dde9",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c3c7cb",
+                      "tertiary-fixed-dim": "#88d982",
+                      "on-secondary-fixed-variant": "#343d96",
+                      "surface-variant": "#cfe6f2",
+                      "on-background": "#071e27",
+                      "secondary-container": "#959efd",
+                      "tertiary": "#1b6d24",
+                      "surface-container": "#dbf1fe",
+                      "on-error-container": "#93000a",
+                      "on-secondary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "container-max": "1280px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "unit": "4px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "xl": "48px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Manrope"
+                      ],
+                      "headline-lg": [
+                              "Manrope"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen relative flex items-center justify-center p-4 md:p-8 overflow-hidden">
+<!-- Subtle Background Image Element -->
+<div class="absolute inset-0 z-0 pointer-events-none">
+<img alt="Subtle Background" class="w-full h-full object-cover opacity-[0.03] mix-blend-multiply" data-alt="abstract soft geometric pattern with subtle clinical blue tones smooth gradients depth blur bright minimal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDj7Jnt5GNqEqwdqZiqoXxnEJrNVe7MKrSiJo9uo8gLCGIgmIbrsG7KyEWBuXzcCfg7lKtZruZM5B520Uu7ap_3tq_Skglv71Wb1-6-NDvQl8WsW2GzrSMQtTsOZOmyI_eyZwBQGZtWaurikd87Z1ZZGGT22IH72PiUPxp2nRzfB0n8b80DwSIPzz_IYyqmth5C7a3O4xijTAQIWXfLrgE0QuK6GKD4o2rlUv86DHvze8qSGarbM5CZKMmMOFu_o4EX5Uu7Rz0RUc"/>
+</div>
+<!-- Background Decoration Gradients -->
+<div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary-container blur-[120px] opacity-60 z-0"></div>
+<div class="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-surface-container-high blur-[100px] opacity-70 z-0"></div>
+<!-- Main Login Card Container -->
+<main class="w-full max-w-[460px] bg-surface-container-lowest rounded-xl shadow-[0_8px_32px_rgba(7,30,39,0.06)] border border-outline-variant/30 relative z-10 overflow-hidden backdrop-blur-sm">
+<!-- Top Accent Bar -->
+<div class="h-2 w-full bg-primary"></div>
+<div class="p-8 md:p-10">
+<!-- Brand Header -->
+<div class="flex flex-col items-center mb-10 text-center">
+<div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center mb-md text-primary">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">
+                        health_metrics
+                    </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-unit">MedAlign AI</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Secure Patient Portal Access</p>
+</div>
+<!-- Login Form -->
+<form action="#" class="space-y-6" method="POST">
+<!-- Email Field -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-unit ml-1" for="email">Email Address</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-[20px]">
+                                mail
+                            </span>
+</div>
+<input autocomplete="email" class="block w-full pl-10 pr-3 py-3 border border-outline-variant rounded-lg bg-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-body-md text-body-md text-on-surface placeholder-outline transition-shadow" id="email" name="email" placeholder="patient@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div>
+<div class="flex items-center justify-between mb-unit ml-1">
+<label class="block font-label-sm text-label-sm text-on-surface-variant" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-primary hover:text-on-primary-fixed-variant transition-colors" href="#">
+                            Forgot Password?
+                        </a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-[20px]">
+                                lock
+                            </span>
+</div>
+<input autocomplete="current-password" class="block w-full pl-10 pr-10 py-3 border border-outline-variant rounded-lg bg-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-body-md text-body-md text-on-surface placeholder-outline transition-shadow" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-outline hover:text-on-surface transition-colors focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[20px]">
+                                visibility_off
+                            </span>
+</button>
+</div>
+</div>
+<!-- Remember Me Checkbox -->
+<div class="flex items-center mt-sm">
+<input class="h-4 w-4 text-primary focus:ring-primary border-outline-variant rounded bg-surface" id="remember-me" name="remember-me" type="checkbox"/>
+<label class="ml-2 block font-body-md text-body-md text-on-surface-variant text-[14px]" for="remember-me">
+                        Remember me for 30 days
+                    </label>
+</div>
+<!-- Submit Button -->
+<div class="pt-2">
+<button class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm font-label-sm text-label-sm uppercase tracking-wider text-on-primary bg-primary hover:bg-on-primary-fixed-variant focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors" type="submit">
+                        Sign In to Portal
+                    </button>
+</div>
+</form>
+<!-- Divider -->
+<div class="mt-8 mb-6 relative">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/50"></div>
+</div>
+<div class="relative flex justify-center">
+<span class="px-3 bg-surface-container-lowest font-body-md text-body-md text-[13px] text-outline">
+                        New to MedAlign AI?
+                    </span>
+</div>
+</div>
+<!-- Create Account Link -->
+<div class="text-center">
+<a class="font-body-md text-body-md font-medium text-primary hover:text-on-primary-fixed-variant transition-colors flex items-center justify-center gap-xs" href="#">
+                    Create a Patient Account
+                    <span class="material-symbols-outlined text-[18px]">
+                        arrow_forward
+                    </span>
+</a>
+</div>
+</div>
+<!-- Secure Footer Indicator -->
+<div class="bg-surface py-3 px-6 border-t border-outline-variant/30 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary">
+                shield_lock
+            </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant text-[11px] uppercase tracking-widest">
+                End-to-End Encrypted Access
+            </span>
+</div>
+</main>
+</body></html>

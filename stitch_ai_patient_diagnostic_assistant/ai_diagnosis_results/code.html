@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MedAlign AI - Diagnosis Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#005312",
+                        "inverse-primary": "#bac9d3",
+                        "outline": "#73787b",
+                        "background": "#f3faff",
+                        "on-surface-variant": "#43474a",
+                        "surface-container-highest": "#cfe6f2",
+                        "secondary-fixed": "#e0e0ff",
+                        "surface-bright": "#f3faff",
+                        "on-primary-fixed": "#0f1d25",
+                        "secondary": "#4c56af",
+                        "on-secondary-fixed": "#000767",
+                        "secondary-fixed-dim": "#bdc2ff",
+                        "on-surface": "#071e27",
+                        "surface-container-high": "#d5ecf8",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#526069",
+                        "primary": "#526069",
+                        "primary-fixed": "#d6e5ef",
+                        "tertiary-container": "#c4ffbb",
+                        "inverse-on-surface": "#dff4ff",
+                        "on-tertiary-container": "#2d7c31",
+                        "primary-fixed-dim": "#bac9d3",
+                        "tertiary-fixed": "#a3f69c",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#606f78",
+                        "on-secondary-container": "#27308a",
+                        "inverse-surface": "#1e333c",
+                        "on-tertiary-fixed": "#002204",
+                        "surface-container-low": "#e6f6ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#e3f2fd",
+                        "surface": "#f3faff",
+                        "on-primary-fixed-variant": "#3b4951",
+                        "surface-dim": "#c7dde9",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c3c7cb",
+                        "tertiary-fixed-dim": "#88d982",
+                        "on-secondary-fixed-variant": "#343d96",
+                        "surface-variant": "#cfe6f2",
+                        "on-background": "#071e27",
+                        "secondary-container": "#959efd",
+                        "tertiary": "#1b6d24",
+                        "surface-container": "#dbf1fe",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "container-max": "1280px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "xl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["13px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<nav class="bg-white dark:bg-slate-950 font-manrope antialiased tracking-tight fixed top-0 left-0 w-full z-50 border-b border-blue-100 dark:border-slate-800 shadow-sm dark:shadow-none bg-white/90 backdrop-blur-md">
+<div class="flex justify-between items-center w-full px-6 h-16 max-w-screen-2xl mx-auto">
+<!-- Brand -->
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-blue-900 text-3xl" style="font-variation-settings: 'FILL' 1;">ecg_heart</span>
+<span class="text-2xl font-extrabold text-blue-900 dark:text-blue-300 tracking-tighter">MedAI Pulse</span>
+</div>
+<!-- Navigation Links (Desktop) -->
+<ul class="hidden md:flex items-center gap-8">
+<li>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-900 dark:hover:text-blue-200 hover:bg-blue-50/50 dark:hover:bg-slate-900 transition-all duration-200 px-2 py-1 rounded" href="#">
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-900 dark:hover:text-blue-200 hover:bg-blue-50/50 dark:hover:bg-slate-900 transition-all duration-200 px-2 py-1 rounded" href="#">
+                    Consultations
+                </a>
+</li>
+<li>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-900 dark:hover:text-blue-200 hover:bg-blue-50/50 dark:hover:bg-slate-900 transition-all duration-200 px-2 py-1 rounded" href="#">
+                    Health Records
+                </a>
+</li>
+<li>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-900 dark:hover:text-blue-200 hover:bg-blue-50/50 dark:hover:bg-slate-900 transition-all duration-200 px-2 py-1 rounded" href="#">
+                    Profile
+                </a>
+</li>
+</ul>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-blue-900 transition-colors p-2 rounded-full hover:bg-blue-50/50">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-blue-900 transition-colors p-2 rounded-full hover:bg-blue-50/50">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="Patient profile avatar" class="w-10 h-10 rounded-full border border-blue-100 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBinNC3iKyxqkh2_8g3x6KN7AzRLGrsYtBG67yKx_-9Y5XX7vtFxLayCRJm4t_jXnAmozgcYqb39LTxVFxv8QMII7ZXBSKRYCm9QYocby6dLyMAZFcY-1UnIMKt8qo-_24Kw6s2kUWIv2BErXMpwPP_-eIZ7ZuAPs3Yi5mCjuDz7PSFKNGIStERJJ9LaTwyLQ8Fj9bSh4UlIxwrHgcpXO6Xc_6FTN_fkHg-S5cXLjRjOKtUKVqWVXqi0s28V1pCvN6fSctcZPWIu1M"/>
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="max-w-container-max mx-auto px-md md:px-gutter pt-24 pb-lg">
+<!-- Header & Disclaimer -->
+<div class="mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-sm">Analysis Results</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-md">Generated on October 24, 2023 based on reported symptoms.</p>
+<div class="bg-error-container border-l-4 border-error rounded-r-lg p-md flex items-start gap-sm">
+<span class="material-symbols-outlined text-on-error-container shrink-0" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<h2 class="font-label-sm text-label-sm text-on-error-container uppercase mb-xs">AI-Generated Assessment</h2>
+<p class="font-body-md text-body-md text-on-error-container">This information is generated by an AI model for preliminary review only. It does not constitute a definitive medical diagnosis and should not replace a consultation with a qualified healthcare professional.</p>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+<!-- Summary Box (Span 8) -->
+<div class="bg-gradient-to-br from-surface-container-lowest to-primary-container rounded-xl p-lg border border-surface-dim shadow-sm flex flex-col justify-between md:col-span-12">
+<div>
+<div class="flex justify-between items-start mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Primary Finding</h2>
+<span class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-3 py-1.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                            Reviewed by AI
+                        </span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-secondary mb-sm">Acute Migraine with Aura</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">The reported symptoms strongly align with a diagnosis of acute migraine with aura. The onset of visual disturbances followed by unilateral throbbing pain is a classic presentation.</p>
+</div>
+<div class="mt-lg pt-md border-t border-surface-dim">
+<div class="flex justify-between items-end mb-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Confidence Score</span>
+<span class="font-headline-md text-headline-md text-tertiary">88%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2">
+<div class="bg-tertiary h-2 rounded-full" style="width: 88%"></div>
+</div>
+</div>
+</div>
+<!-- Action Items (Span 4, Row Span 2) -->
+<!-- Symptoms Analyzed (Span 4) -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-dim shadow-sm md:col-span-6">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">fact_check</span>
+                    Symptoms Analyzed
+                </h2>
+<div class="flex flex-wrap gap-sm">
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-3 py-1.5 rounded-md border border-outline-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">visibility</span> Visual Scintillations
+                    </span>
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-3 py-1.5 rounded-md border border-outline-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">water_drop</span> Nausea
+                    </span>
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-3 py-1.5 rounded-md border border-outline-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Unilateral Throbbing
+                    </span>
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-3 py-1.5 rounded-md border border-outline-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">wb_sunny</span> Photophobia
+                    </span>
+</div>
+</div>
+<!-- Detailed Context (Span 4) -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-dim shadow-sm relative overflow-hidden md:col-span-6">
+<!-- Decorative background element -->
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-primary-container rounded-full opacity-50 blur-2xl"></div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md relative z-10">Clinical Context</h2>
+<p class="font-body-md text-body-md text-on-surface-variant relative z-10 mb-sm">
+                    The temporal relationship between the visual aura (lasting approx 20 mins) and the onset of the headache phase is highly indicative of typical migraine physiology.
+                </p>
+<p class="font-body-md text-body-md text-on-surface-variant relative z-10">
+                    No "red flag" symptoms (such as sudden thunderclap onset or neurological deficits persisting beyond the aura phase) were detected in the input.
+                </p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 h-20 pb-safe bg-white/95 backdrop-blur-lg border-t border-blue-50 shadow-[0_-4px_20px_rgba(26,35,126,0.05)] md:hidden">
+<!-- Chat (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-700 transition-all active:translate-y-0.5 w-16" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-manrope text-[10px] font-medium uppercase tracking-wider mt-1">Chat</span>
+</a>
+<!-- History (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-700 transition-all active:translate-y-0.5 w-16" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-manrope text-[10px] font-medium uppercase tracking-wider mt-1">History</span>
+</a>
+<!-- Results (Active) -->
+<a class="flex flex-col items-center justify-center text-blue-900 bg-blue-50/50 rounded-xl px-3 py-1 transition-all active:translate-y-0.5 w-20" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-manrope text-[10px] font-medium uppercase tracking-wider mt-1 text-blue-700 font-bold">Results</span>
+</a>
+<!-- Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-700 transition-all active:translate-y-0.5 w-16" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-manrope text-[10px] font-medium uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

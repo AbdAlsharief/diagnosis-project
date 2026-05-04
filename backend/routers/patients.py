@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from backend.database import get_db
 from backend.services.patient_service import PatientService
-from backend.schemas.patient import PatientCreate, PatientResponse
+from backend.schemas.patient import PatientCreate, PatientResponse, PatientLogin
 from backend.schemas.visit import VisitResponse
 
 
@@ -21,7 +21,7 @@ def create_patient(
     Create a new patient.
     
     Args:
-        patient_data: Patient creation data with name, age, gender, blood_type, allergies, chronic_conditions
+        patient_data: Patient creation data with name, email, password, age, gender, blood_type, allergies, chronic_conditions
         db: Database session dependency
         
     Returns:
@@ -29,10 +29,33 @@ def create_patient(
         
     Raises:
         422: Validation error (empty name, invalid blood type, etc.)
+        409: Email already exists
         500: Database error
     """
     service = PatientService(db)
     return service.create_patient(patient_data)
+
+
+@router.post("/login", response_model=PatientResponse, status_code=status.HTTP_200_OK)
+def login(
+    login_data: PatientLogin,
+    db: Session = Depends(get_db)
+):
+    """
+    Authenticate a patient by email and password.
+    
+    Args:
+        login_data: Login credentials (email, password)
+        db: Database session dependency
+        
+    Returns:
+        PatientResponse on successful authentication
+        
+    Raises:
+        401: Invalid credentials
+    """
+    service = PatientService(db)
+    return service.login(login_data)
 
 
 @router.get("", response_model=List[PatientResponse], status_code=status.HTTP_200_OK)

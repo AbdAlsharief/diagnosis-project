@@ -3,7 +3,7 @@ from typing import List, Optional
 from sqlalchemy.orm import Session
 from fastapi import HTTPException, status
 from backend.models import Patient, Visit
-from backend.schemas.patient import PatientCreate, PatientResponse
+from backend.schemas.patient import PatientCreate, PatientResponse, PatientLogin
 from backend.schemas.visit import VisitResponse
 
 
@@ -36,9 +36,20 @@ class PatientService:
             HTTPException: If validation fails or database error occurs
         """
         try:
+            # Check if email already exists
+            if patient_data.email:
+                existing = self.db.query(Patient).filter(Patient.email == patient_data.email).first()
+                if existing:
+                    raise HTTPException(
+                        status_code=status.HTTP_409_CONFLICT,
+                        detail="A patient with this email already exists"
+                    )
+            
             # Create new patient instance
             new_patient = Patient(
                 name=patient_data.name,
+                email=patient_data.email,
+                password=patient_data.password,
                 age=patient_data.age,
                 gender=patient_data.gender,
                 blood_type=patient_data.blood_type,
@@ -53,12 +64,37 @@ class PatientService:
             
             return PatientResponse.model_validate(new_patient)
             
+        except HTTPException:
+            raise
         except Exception as e:
             self.db.rollback()
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail=f"Failed to create patient: {str(e)}"
             ) from e
+    
+    def login(self, login_data: PatientLogin) -> PatientResponse:
+        """
+        Authenticate a patient by email and password.
+        
+        Args:
+            login_data: Login credentials (email, password)
+            
+        Returns:
+            PatientResponse on successful authentication
+            
+        Raises:
+            HTTPException: 401 if credentials are invalid
+        """
+        patient = self.db.query(Patient).filter(Patient.email == login_data.email).first()
+        
+        if not patient or patient.password != login_data.password:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid email or password"
+            )
+        
+        return PatientResponse.model_validate(patient)
     
     def get_patient(self, patient_id: int) -> PatientResponse:
         """
@@ -130,4 +166,3 @@ class PatientService:
         )
         
         return [VisitResponse.model_validate(visit) for visit in visits]
-
