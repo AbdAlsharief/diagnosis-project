@@ -77,7 +77,7 @@ const Layout = ({ children }) => {
       </nav>
 
       {/* Main Content */}
-      <main className="flex-1">
+      <main className="flex-1 flex flex-col relative">
         {children}
       </main>
 

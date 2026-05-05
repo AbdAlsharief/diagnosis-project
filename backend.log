@@ -34,3 +34,37 @@ INFO:     127.0.0.1:37910 - "GET /patients/5/history HTTP/1.1" 200 OK
 INFO:     127.0.0.1:37910 - "GET /patients/5/history HTTP/1.1" 200 OK
 INFO:     127.0.0.1:37910 - "GET /patients/5 HTTP/1.1" 200 OK
 INFO:     127.0.0.1:37910 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38460 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38464 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38460 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38464 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38464 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38464 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38464 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38464 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37294 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37306 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37294 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37306 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37306 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37306 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37306 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37306 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60726 - "OPTIONS /patients/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60736 - "POST /patients/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60736 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60726 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60736 - "GET /patients/5/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60726 - "GET /patients/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59382 - "OPTIONS /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 44
+[DEBUG] First call response preview: The Answer is not specified in the question.
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 41
+[DEBUG] First call response preview: The Answer is: The Answer is not visible.
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 3, response length: 1304
+[DEBUG] First call response preview: The likely causes of jaundice in a person with hepatitis include: 1. Hepatitis A virus (HAV) infection, which can lead to acute hepatitis and result in jaundice within 15-65 days after exposure. 2. Hepatitis B virus (HBV) infection, which can cause both acute and chronic hepatitis and may lead to th
+[DEBUG] Ollama response length: 1647
+[DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"Hepatitis A virus (HAV) infection","likelihood":"high","explanation":"Can lead to acute hepatitis and jaundice within 15-65 days after exposure"},{"condition":"He
+INFO:     127.0.0.1:59390 - "POST /diagnose HTTP/1.1" 200 OK
