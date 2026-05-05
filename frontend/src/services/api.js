@@ -111,9 +111,9 @@ export const getHistory = (id) => {
 };
 
 /**
- * Submit symptoms for diagnosis
- * @param {Object} data - Diagnosis request (patient_id, symptoms)
- * @returns {Promise} Response with diagnosis data
+ * Submit chat messages for diagnosis or clarification
+ * @param {Object} data - Diagnosis request (patient_id, messages)
+ * @returns {Promise} Response with diagnosis data or clarification question
  */
 export const submitDiagnosis = (data) => {
   return apiClient.post('/diagnose', data);

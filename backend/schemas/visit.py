@@ -1,7 +1,7 @@
 """Visit and diagnosis schemas for request/response validation."""
 import json
 from datetime import datetime
-from typing import Literal, Union
+from typing import Literal, Union, Optional, List
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 
@@ -13,30 +13,42 @@ class PossibleCondition(BaseModel):
     explanation: str = Field(..., description="Explanation for this condition")
 
 
+class Message(BaseModel):
+    """Schema for a single chat message."""
+    role: Literal["user", "ai"] = Field(..., description="Role of the sender")
+    content: str = Field(..., description="Content of the message")
+
 class DiagnosisRequest(BaseModel):
     """Schema for requesting a diagnosis."""
     
     patient_id: int = Field(..., gt=0, description="ID of the patient")
-    symptoms: str = Field(..., min_length=1, description="Patient symptoms (non-empty)")
+    messages: List[Message] = Field(..., min_length=1, description="Chat history")
     
-    @field_validator("symptoms")
+    @field_validator("messages")
     @classmethod
-    def validate_symptoms_not_empty(cls, v: str) -> str:
-        """Validate that symptoms is not empty or whitespace only."""
-        if not v or not v.strip():
-            raise ValueError("Symptoms cannot be empty or whitespace only")
-        return v.strip()
+    def validate_messages(cls, v: List[Message]) -> List[Message]:
+        """Validate that the last message is from the user and not empty."""
+        if not v:
+            raise ValueError("Messages list cannot be empty")
+        if v[-1].role != "user":
+            raise ValueError("The last message must be from the user")
+        if not v[-1].content.strip():
+            raise ValueError("User message cannot be empty or whitespace only")
+        return v
 
 
 class DiagnosisResponse(BaseModel):
     """Schema for diagnosis response."""
     
-    visit_id: int
-    possible_conditions: list[PossibleCondition]
-    red_flags: list[str]
-    recommendation: str
-    urgency: str
-    raw_assessment: str
+    is_clarification: bool = Field(False, description="True if AI is asking a clarifying question")
+    message: Optional[str] = Field(None, description="The clarification question from the AI")
+    
+    visit_id: Optional[int] = None
+    possible_conditions: Optional[list[PossibleCondition]] = None
+    red_flags: Optional[list[str]] = None
+    recommendation: Optional[str] = None
+    urgency: Optional[str] = None
+    raw_assessment: Optional[str] = None
 
 
 class VisitResponse(BaseModel):

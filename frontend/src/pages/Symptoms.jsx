@@ -27,7 +27,8 @@ const Symptoms = () => {
     if (!inputValue.trim() || loading) return;
 
     const userMessage = inputValue.trim();
-    setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
+    const newMessages = [...messages, { role: 'user', content: userMessage }];
+    setMessages(newMessages);
     setInputValue('');
     setLoading(true);
 
@@ -38,14 +39,20 @@ const Symptoms = () => {
         return;
       }
 
-      // Call API to submit diagnosis
+      // Call API to submit diagnosis with the conversation history
       const response = await submitDiagnosis({
         patient_id: parseInt(patientId),
-        symptoms: userMessage,
+        messages: newMessages,
       });
 
-      // Navigate to result page with diagnosis data
-      navigate('/result', { state: { diagnosis: response.data } });
+      // Handle clarification question or final diagnosis
+      if (response.data.is_clarification) {
+        setMessages(prev => [...prev, { role: 'ai', content: response.data.message }]);
+        setLoading(false);
+      } else {
+        // Navigate to result page with diagnosis data
+        navigate('/result', { state: { diagnosis: response.data } });
+      }
     } catch (err) {
       setMessages(prev => [...prev, { role: 'ai', content: 'Sorry, I encountered an error processing your symptoms. Please try again.' }]);
       setLoading(false);

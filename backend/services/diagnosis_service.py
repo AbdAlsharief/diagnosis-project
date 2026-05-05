@@ -87,10 +87,10 @@ class DiagnosisService:
         8. Return diagnosis response with visit_id
         
         Args:
-            diagnosis_request: DiagnosisRequest with patient_id and symptoms
+            diagnosis_request: DiagnosisRequest with patient_id and messages
             
         Returns:
-            DiagnosisResponse with visit_id and structured diagnosis
+            DiagnosisResponse (either clarification question or final diagnosis)
             
         Raises:
             HTTPException: 404 if patient not found, 503 for AI service errors
@@ -118,11 +118,14 @@ class DiagnosisService:
                 for visit in history
             ]
             
+            # Convert Pydantic messages to dicts
+            messages_dict = [{"role": msg.role, "content": msg.content} for msg in diagnosis_request.messages]
+            
             # Step 2: Build assessment prompt
             assessment_prompt = build_assessment_prompt(
                 patient=patient_dict,
                 history=history_list,
-                symptoms=diagnosis_request.symptoms
+                messages=messages_dict
             )
             
             # Step 3: First AI call for raw assessment
@@ -138,6 +141,29 @@ class DiagnosisService:
                     status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                     detail=f"AI service error: {str(e)}"
                 ) from e
+                
+            # Step 3.5: Check if AI asked a clarifying question
+            if raw_assessment.strip().startswith("QUESTION:"):
+                # Extract the question part
+                question = raw_assessment.strip()[len("QUESTION:"):].strip()
+                return DiagnosisResponse(
+                    is_clarification=True,
+                    message=question
+                )
+            elif "QUESTION:" in raw_assessment:
+                # Fallback if it didn't strictly start with QUESTION: but contained it
+                question_idx = raw_assessment.find("QUESTION:")
+                question = raw_assessment[question_idx + len("QUESTION:"):].strip().split("\n")[0].strip()
+                return DiagnosisResponse(
+                    is_clarification=True,
+                    message=question
+                )
+            elif "?" in raw_assessment and len(raw_assessment.split()) < 30:
+                # Fallback: if it's short and contains a question mark, treat as clarification
+                return DiagnosisResponse(
+                    is_clarification=True,
+                    message=raw_assessment.strip()
+                )
             
             # Step 4: Build JSON conversion prompt
             json_prompt = build_json_conversion_prompt(raw_assessment)
@@ -163,10 +189,13 @@ class DiagnosisService:
             # Step 6: Parse diagnosis response
             parsed_data = self.parse_diagnosis_response(structured_json)
             
+            # Format conversation history for DB storage
+            combined_symptoms = "\\n".join([f"{'Patient' if m.role == 'user' else 'AI'}: {m.content}" for m in diagnosis_request.messages])
+            
             # Step 7: Store visit record
             visit_id = self.store_visit(
                 patient_id=diagnosis_request.patient_id,
-                symptoms=diagnosis_request.symptoms,
+                symptoms=combined_symptoms,
                 raw_assessment=raw_assessment,
                 possible_conditions=parsed_data["possible_conditions"],
                 red_flags=parsed_data["red_flags"],
@@ -174,8 +203,9 @@ class DiagnosisService:
                 urgency=parsed_data["urgency"]
             )
             
-            # Step 8: Return diagnosis response
+            # Step 8: Return final diagnosis response
             return DiagnosisResponse(
+                is_clarification=False,
                 visit_id=visit_id,
                 possible_conditions=parsed_data["possible_conditions"],
                 red_flags=parsed_data["red_flags"],

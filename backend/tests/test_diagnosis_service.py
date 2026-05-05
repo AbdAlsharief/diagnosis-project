@@ -8,7 +8,7 @@ from fastapi import HTTPException
 from backend.services.diagnosis_service import DiagnosisService
 from backend.services.ollama_client import OllamaClient
 from backend.models import Patient, Visit
-from backend.schemas.visit import DiagnosisRequest, PossibleCondition
+from backend.schemas.visit import DiagnosisRequest, PossibleCondition, Message
 
 
 @pytest.fixture
@@ -273,7 +273,7 @@ class TestGenerateDiagnosis:
         mock_db.refresh = Mock(side_effect=lambda v: setattr(v, 'id', 456))
         
         # Execute
-        request = DiagnosisRequest(patient_id=1, symptoms="Cough and fever")
+        request = DiagnosisRequest(patient_id=1, messages=[Message(role="user", content="Cough and fever")])
         
         with patch('backend.services.diagnosis_service.Visit') as MockVisit:
             MockVisit.return_value = mock_visit
@@ -302,7 +302,7 @@ class TestGenerateDiagnosis:
         mock_filter.first.return_value = None
         
         # Execute and verify exception
-        request = DiagnosisRequest(patient_id=999, symptoms="Test")
+        request = DiagnosisRequest(patient_id=999, messages=[Message(role="user", content="Test")])
         
         with pytest.raises(HTTPException) as exc_info:
             await diagnosis_service.generate_diagnosis(request)
@@ -333,7 +333,7 @@ class TestGenerateDiagnosis:
         mock_ollama_client.first_call_assessment.side_effect = ConnectionError("Service unavailable")
         
         # Execute and verify exception
-        request = DiagnosisRequest(patient_id=1, symptoms="Test")
+        request = DiagnosisRequest(patient_id=1, messages=[Message(role="user", content="Test")])
         
         with pytest.raises(HTTPException) as exc_info:
             await diagnosis_service.generate_diagnosis(request)

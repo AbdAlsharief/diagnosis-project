@@ -68,3 +68,189 @@ INFO:     127.0.0.1:59382 - "OPTIONS /diagnose HTTP/1.1" 200 OK
 [DEBUG] Ollama response length: 1647
 [DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"Hepatitis A virus (HAV) infection","likelihood":"high","explanation":"Can lead to acute hepatitis and jaundice within 15-65 days after exposure"},{"condition":"He
 INFO:     127.0.0.1:59390 - "POST /diagnose HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'backend/schemas/visit.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [85129]
+INFO:     Started server process [108196]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'backend/prompt_builder.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [108196]
+INFO:     Started server process [108337]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'backend/services/diagnosis_service.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [108337]
+INFO:     Started server process [108530]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'backend/tests/test_diagnosis_service.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [108530]
+INFO:     Started server process [109412]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+[DEBUG] First call attempt 1, response length: 62
+[DEBUG] First call response preview: Please provide your evaluation based on the information given.
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 222
+[DEBUG] First call response preview: Based on the patient's symptoms and medical history, it is not possible to provide a safe and accurate medical assessment without further clarification. Please ask a specific clarifying question to gather more information.
+[DEBUG] Ollama response length: 262
+[DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"Name","likelihood":"High/Medium/Low","explanation":""},{"condition":"","likelihood":"","explanation":""}], "red_flags":[], "recommendation":"What to do", "urgency
+INFO:     127.0.0.1:40330 - "POST /diagnose HTTP/1.1" 500 Internal Server Error
+WARNING:  WatchFiles detected changes in 'backend/prompt_builder.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [109412]
+INFO:     Started server process [111984]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+[DEBUG] First call attempt 1, response length: 271
+[DEBUG] First call response preview: Based on the information provided by the patient and their previous medical visits, it is not sufficient to generate a safe and accurate medical assessment. Please ask a specific clarifying question to gather more details before providing any diagnosis or recommendation.
+[DEBUG] Ollama response length: 159
+[DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"name","likelihood":"high","explanation":"why"}],"red_flags":[],"recommendation":"what to do","urgency":"monitor at home"}
+[WARNING] Suspiciously short JSON response: {"possible_conditions":[{"condition":"name","likelihood":"high","explanation":"why"}],"red_flags":[],"recommendation":"what to do","urgency":"monitor at home"}
+INFO:     127.0.0.1:47904 - "POST /diagnose HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'backend/prompt_builder.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [111984]
+INFO:     Started server process [113404]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+[DEBUG] First call attempt 1, response length: 153
+[DEBUG] First call response preview: The Answer is (choose one): Yes, I can provide a safe and accurate medical assessment now, or No, I need more information before providing an assessment.
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 390
+[DEBUG] First call response preview: The patient's current symptom of having a headache is brief and lacks important details such as the duration, severity, specific location, or associated symptoms. Therefore, I cannot provide a diagnosis based on this information alone. To gather more details, I will ask a clarifying question about t
+INFO:     127.0.0.1:38752 - "POST /diagnose HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45800 - "OPTIONS /patients/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45816 - "POST /patients/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45816 - "GET /patients/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45800 - "GET /patients/3/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45816 - "GET /patients/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45800 - "GET /patients/3/history HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55962 - "OPTIONS /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 8
+[DEBUG] First call response preview: Headache
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 173
+[DEBUG] First call response preview: Based on the provided patient information and conversation, it is not possible to determine if you have enough information to provide a safe and accurate medical assessment.
+[DEBUG] Ollama response length: 149
+[DEBUG] Ollama response preview: {"possible_conditions":[],"red_flags":["Unknown Allergy","Uncontrolled Hypertension"],"recommendation":"Monitor blood pressure and avoid shellfish,"}
+[WARNING] Suspiciously short JSON response: {"possible_conditions":[],"red_flags":["Unknown Allergy","Uncontrolled Hypertension"],"recommendation":"Monitor blood pressure and avoid shellfish,"}
+INFO:     127.0.0.1:55970 - "POST /diagnose HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:40206 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40206 - "GET /openapi.json HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 18
+[DEBUG] First call response preview: Possible Diagnoses
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 9
+[DEBUG] First call response preview: Diagnosis
+[DEBUG] Response too short or meta-text detected, retrying...
+INFO:     127.0.0.1:50562 - "POST /diagnose HTTP/1.1" 503 Service Unavailable
+[DEBUG] First call attempt 1, response length: 174
+[DEBUG] First call response preview: The Answer is: I am unable to generate an assessment without more details about the patient's symptoms. Please provide additional information so that I can assist you better.
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 184
+[DEBUG] First call response preview: The symptoms provided are not detailed enough for a safe and accurate medical assessment. Clarifying questions should be asked to gather more information before attempting a diagnosis.
+[DEBUG] Ollama response length: 195
+[DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"name","likelihood":"high","explanation":"why"}],"red_flags":["list any red flags, or empty array"],"recommendation":"what to do","urgency":"monitor at home"}
+[WARNING] Suspiciously short JSON response: {"possible_conditions":[{"condition":"name","likelihood":"high","explanation":"why"}],"red_flags":["list any red flags, or empty array"],"recommendation":"what to do","urgency":"monitor at home"}
+INFO:     127.0.0.1:33094 - "POST /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 9
+[DEBUG] First call response preview: Diagnosis
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 371
+[DEBUG] First call response preview: Based on the information provided by the patient, it is not possible to provide a safe and accurate medical assessment. The patient's description of their headache is too brief and lacks details such as the duration, severity, location, or associated symptoms. It would be advisable to ask a clarifyi
+[DEBUG] Ollama response length: 83
+[DEBUG] Ollama response preview: { "possible_conditions": [], "red_flags": [], "recommendation": "", "urgency": "" }
+[WARNING] Suspiciously short JSON response: { "possible_conditions": [], "red_flags": [], "recommendation": "", "urgency": "" }
+INFO:     127.0.0.1:34544 - "POST /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 9
+[DEBUG] First call response preview: Diagnosis
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 251
+[DEBUG] First call response preview: Based on the given information, it is not possible to generate a medical assessment without further details about the headache. It is recommended to ask a clarifying question to gather more information before providing any diagnosis or treatment plan.
+[DEBUG] Ollama response length: 225
+[DEBUG] Ollama response preview: {  "possible_conditions": [],  "red_flags": ["Headache with neck stiffness"],  "recommendation": "To reduce the risk of complications, it is recommended to seek medical attention as soon as possible."
+INFO:     127.0.0.1:58982 - "POST /diagnose HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48322 - "OPTIONS /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 206
+[DEBUG] First call response preview: PLEASE NOTE: You MUST format your medical assessments as a list with the following structure:
+1. Possible Diagnosis (with likelihood)
+2. Red Flag Symptoms (if any)
+3. Recommended Next Steps
+4. Urgency Level
+[DEBUG] Ollama response length: 315
+[DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"Diabetes","likelihood":"high","explanation":"Patient has high blood sugar levels."},{"condition":"Hypertension","likelihood":"medium","explanation":"Patient has e
+INFO:     127.0.0.1:48324 - "POST /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 18
+[DEBUG] First call response preview: Medical Assessment
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 550
+[DEBUG] First call response preview: The patient's primary symptom is feeling tired. This symptom alone is not sufficient to generate a safe and accurate medical assessment without further details. It could be related to various conditions, including sleep disorders, stress, anxiety, depression, or even physical illnesses such as thyro
+[DEBUG] Ollama response length: 86
+[DEBUG] Ollama response preview: {  "possible_conditions": [],  "red_flags": [],  "recommendation": "",  "urgency": ""}
+[WARNING] Suspiciously short JSON response: {  "possible_conditions": [],  "red_flags": [],  "recommendation": "",  "urgency": ""}
+INFO:     127.0.0.1:42912 - "POST /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 261
+[DEBUG] First call response preview: The Answer is AI-generated and subject to medical review. It is not a substitute for professional medical advice, and may be incomplete or incorrect in certain cases. Always consult with a healthcare provider for an accurate diagnosis and appropriate treatment.
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 117
+[DEBUG] First call response preview: The patient's symptoms are too vague to provide a safe and accurate medical assessment without further clarification.
+[DEBUG] Ollama response length: 690
+[DEBUG] Ollama response preview: {   "possible_conditions": [     {       "condition": "Diabetes Mellitus type II",       "likelihood": "high",       "explanation": "The patient's symptoms of frequent thirst, increased urination, and
+INFO:     127.0.0.1:33286 - "POST /diagnose HTTP/1.1" 500 Internal Server Error
+INFO:     127.0.0.1:42114 - "OPTIONS /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 131
+[DEBUG] First call response preview: If you lack the necessary information to provide a safe and accurate medical assessment, return the following CRITICAL INSTRUCTION.
+[DEBUG] Ollama response length: 91
+[DEBUG] Ollama response preview: {   "possible_conditions": [],   "red_flags": [],   "recommendation": "",   "urgency": "" }
+[WARNING] Suspiciously short JSON response: {   "possible_conditions": [],   "red_flags": [],   "recommendation": "",   "urgency": "" }
+INFO:     127.0.0.1:42130 - "POST /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 101
+[DEBUG] First call response preview: The answer is (choose one): Safe & Accurate Assessment, Inquire Further, or Insufficient Information.
+[DEBUG] Ollama response length: 143
+[DEBUG] Ollama response preview: { "possible_conditions": [], "red_flags": ["abnormal heart rate"], "recommendation": "Consult a specialist immediately.", "urgency": "Urgent" }
+[WARNING] Suspiciously short JSON response: { "possible_conditions": [], "red_flags": ["abnormal heart rate"], "recommendation": "Consult a specialist immediately.", "urgency": "Urgent" }
+INFO:     127.0.0.1:56950 - "POST /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 58
+[DEBUG] First call response preview: {'symptoms': 'I have a dry cough that started yesterday.'}
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 101
+[DEBUG] First call response preview: The patient's detailed, comprehensive symptoms are needed for a safe and accurate medical assessment.
+[DEBUG] Ollama response length: 160
+[DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"name","likelihood":"high","explanation":"why"}],"red_flags":[], "recommendation":"what to do","urgency":"monitor at home"}
+[WARNING] Suspiciously short JSON response: {"possible_conditions":[{"condition":"name","likelihood":"high","explanation":"why"}],"red_flags":[], "recommendation":"what to do","urgency":"monitor at home"}
+INFO:     127.0.0.1:45036 - "POST /diagnose HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'backend/services/diagnosis_service.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [113404]
+INFO:     Started server process [131962]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:55830 - "OPTIONS /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 1
+[DEBUG] First call response preview: .
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 154
+[DEBUG] First call response preview: The patient has not provided enough information to provide a safe and accurate medical assessment. A clarifying question is needed to gather more details.
+[DEBUG] Ollama response length: 161
+[DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"name","likelihood":"high","explanation":"why"}],"red_flags":[], "recommendation":"what to do", "urgency":"monitor at home"}
+[WARNING] Suspiciously short JSON response: {"possible_conditions":[{"condition":"name","likelihood":"high","explanation":"why"}],"red_flags":[], "recommendation":"what to do", "urgency":"monitor at home"}
+INFO:     127.0.0.1:55840 - "POST /diagnose HTTP/1.1" 200 OK
