@@ -48,11 +48,16 @@ const Symptoms = () => {
       // Handle clarification question or final diagnosis
       if (response.data.is_clarification) {
         setMessages(prev => [...prev, { role: 'ai', content: response.data.message }]);
-        setLoading(false);
       } else {
-        // Navigate to result page with diagnosis data
-        navigate('/result', { state: { diagnosis: response.data } });
+        // Render diagnosis as a rich chat message
+        setMessages(prev => [...prev, { 
+          role: 'ai', 
+          isDiagnosis: true, 
+          diagnosisData: response.data,
+          content: 'Here is my assessment based on your symptoms:'
+        }]);
       }
+      setLoading(false);
     } catch (err) {
       setMessages(prev => [...prev, { role: 'ai', content: 'Sorry, I encountered an error processing your symptoms. Please try again.' }]);
       setLoading(false);
@@ -80,12 +85,72 @@ const Symptoms = () => {
                 </div>
               )}
               
-              <div className={`max-w-[85%] md:max-w-[70%] p-4 shadow-[0_4px_20px_rgba(26,35,126,0.05)] text-body-md font-body-md ${
+              <div className={`max-w-[85%] md:max-w-[70%] p-4 shadow-[0_4px_20px_rgba(26,35,126,0.05)] text-body-md font-body-md flex flex-col gap-3 ${
                 msg.role === 'user'
                   ? 'bg-primary text-on-primary rounded-2xl rounded-br-sm'
                   : 'bg-primary-container text-on-primary-container rounded-2xl rounded-bl-sm'
               }`}>
                 {msg.content}
+                
+                {msg.isDiagnosis && msg.diagnosisData && (
+                  <div className="mt-2 flex flex-col gap-4 bg-surface rounded-xl p-4 text-on-surface border border-outline-variant">
+                    {/* Urgency */}
+                    <div>
+                      <span className="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider block mb-1">Urgency Level</span>
+                      <span className={`inline-flex px-3 py-1 rounded-full text-label-md font-label-md ${
+                        msg.diagnosisData.urgency?.toLowerCase().includes('immediate') ? 'bg-error text-on-error' :
+                        msg.diagnosisData.urgency?.toLowerCase().includes('24h') ? 'bg-orange-100 text-orange-800' :
+                        'bg-secondary-container text-on-secondary-container'
+                      }`}>
+                        {msg.diagnosisData.urgency}
+                      </span>
+                    </div>
+
+                    {/* Red Flags */}
+                    {msg.diagnosisData.red_flags && msg.diagnosisData.red_flags.length > 0 && (
+                      <div className="bg-error/10 border-l-4 border-error p-3 rounded-r-md">
+                        <div className="flex items-center gap-2 text-error font-title-md mb-2">
+                          <span className="material-symbols-outlined text-[20px]">warning</span>
+                          Warning Signs
+                        </div>
+                        <ul className="list-disc list-inside text-body-sm space-y-1 text-error">
+                          {msg.diagnosisData.red_flags.map((flag, i) => <li key={i}>{flag}</li>)}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* Conditions */}
+                    {msg.diagnosisData.possible_conditions && msg.diagnosisData.possible_conditions.length > 0 && (
+                      <div>
+                        <span className="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider block mb-2">Possible Conditions</span>
+                        <div className="flex flex-col gap-2">
+                          {msg.diagnosisData.possible_conditions.map((cond, i) => (
+                            <div key={i} className="bg-surface-variant rounded-lg p-3">
+                              <div className="flex justify-between items-start mb-1 gap-2">
+                                <span className="font-title-md text-on-surface">{cond.condition}</span>
+                                <span className="text-label-sm px-2 py-0.5 rounded-full bg-surface text-on-surface border border-outline-variant shadow-sm">{cond.likelihood}</span>
+                              </div>
+                              <p className="text-body-sm text-on-surface-variant">{cond.explanation}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Recommendation */}
+                    {msg.diagnosisData.recommendation && (
+                      <div>
+                        <span className="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider block mb-1">Recommendation</span>
+                        <p className="text-body-sm text-on-surface">{msg.diagnosisData.recommendation}</p>
+                      </div>
+                    )}
+
+                    <div className="text-label-sm text-outline mt-2 pt-2 border-t border-outline-variant flex items-center gap-1">
+                      <span className="material-symbols-outlined text-[14px]">info</span>
+                      This is an AI assessment, not medical advice.
+                    </div>
+                  </div>
+                )}
               </div>
 
               {msg.role === 'user' && (

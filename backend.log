@@ -254,3 +254,23 @@ INFO:     127.0.0.1:55830 - "OPTIONS /diagnose HTTP/1.1" 200 OK
 [DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"name","likelihood":"high","explanation":"why"}],"red_flags":[], "recommendation":"what to do", "urgency":"monitor at home"}
 [WARNING] Suspiciously short JSON response: {"possible_conditions":[{"condition":"name","likelihood":"high","explanation":"why"}],"red_flags":[], "recommendation":"what to do", "urgency":"monitor at home"}
 INFO:     127.0.0.1:55840 - "POST /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 27
+[DEBUG] First call response preview: The Answer is AI generated.
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 463
+[DEBUG] First call response preview: The patient's symptom description is too brief to form a comprehensive assessment. The symptom of having a high fever lacks necessary details such as duration, intensity, associated symptoms, and any attempts made to manage the fever. Therefore, it is not safe or accurate to provide a diagnosis at t
+[DEBUG] Ollama response length: 452
+[DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"Influenza","likelihood":"high","explanation":"The symptom of having a high fever is consistent with influenza. Influenza, commonly known as the flu, can cause a s
+INFO:     127.0.0.1:53246 - "POST /diagnose HTTP/1.1" 200 OK
+[DEBUG] First call attempt 1, response length: 85
+[DEBUG] First call response preview: The Answer is (Provide a detailed medical assessment based on the given information).
+[DEBUG] Response too short or meta-text detected, retrying...
+[DEBUG] First call attempt 2, response length: 66
+[DEBUG] First call response preview: The symptoms provided are not sufficient for a medical assessment.
+[DEBUG] Response too short or meta-text detected, retrying...
+INFO:     127.0.0.1:35810 - "POST /diagnose HTTP/1.1" 503 Service Unavailable
+[DEBUG] First call attempt 1, response length: 443
+[DEBUG] First call response preview: AI: Based on the patient's symptoms of fever, dry cough, and previous visits mentioning high fever and headache, a possible diagnosis with high likelihood is influenza. The recommended next steps would be to contact a healthcare professional for confirmation and appropriate treatment. Red flag sympt
+[DEBUG] Ollama response length: 447
+[DEBUG] Ollama response preview: {"possible_conditions":[{"condition":"Influenza","likelihood":"high","explanation":""},{"condition":"Malaria","likelihood":"medium","explanation":"Patient has a fever and a history of febrile illness,
+INFO:     127.0.0.1:53758 - "POST /diagnose HTTP/1.1" 200 OK
